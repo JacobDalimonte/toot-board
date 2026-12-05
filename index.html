@@ -647,8 +647,8 @@ $('myRec').addEventListener('click',async()=>{
 });
 
 /* ---------- tap pad (like the talker's): pick a sound, tap anywhere, many fingers at once ---------- */
-const TAPS=[['mix','🎲','Mix','#ff4f9a'],['whoopee','🎺','Whoopee','#ff9a3c'],...BASE.map(k=>[k,NAMES[k].e,NAMES[k].l,getComputedStyle(document.querySelector(`#grid .t[data-k="${k}"]`)).getPropertyValue('--c')||'#7ed957'])];
-let tapS='mix';
+const TAPS=['finger','onion4','poop-toot'].map(k=>[k,NAMES[k].e,NAMES[k].l,getComputedStyle(document.querySelector(`#grid .t[data-k="${k}"]`)).getPropertyValue('--c')||'#7ed957']);
+let tapS='finger';
 $('tapSnd').innerHTML=TAPS.map(([k,e,l])=>`<button data-k="${k}" aria-pressed="${k===tapS}">${e} ${esc(l)}</button>`).join('');
 $('tapSnd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tapS=b.dataset.k;$$('#tapSnd button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('tapHint').textContent=tapS==='whoopee'?'Hold for a long note. Higher up = higher note.':'Use lots of fingers. Higher up = higher toot.'});
