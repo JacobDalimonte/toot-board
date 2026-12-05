@@ -80,25 +80,25 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 </style>
 <section class="view wrap" id="v-board">
   <div class="grid" id="grid">
-    <button class="t" data-k="onion8" style="--c:#7fc8ff"><span class="e">🐭</span><span class="l">Tiny toot</span></button>
+    <button class="t" data-k="onion8" style="--c:#7fc8ff"><span class="e">🐭</span><span class="l">Tiny Toot</span></button>
     <button class="t" data-k="onion9" style="--c:#ffd84d"><span class="e">🐤</span><span class="l">Squeaker</span></button>
     <button class="t" data-k="onion4" style="--c:#b0bec5"><span class="e">💨</span><span class="l">Quickie</span></button>
     <button class="t" data-k="toot" style="--c:#ff80ab"><span class="e">🎈</span><span class="l">Toot</span></button>
-    <button class="t" data-k="wet" style="--c:#4fc3f7"><span class="e">💦</span><span class="l">Wet one</span></button>
-    <button class="t" data-k="finger" style="--c:#ffb74d"><span class="e">👉</span><span class="l">Pull my finger</span></button>
+    <button class="t" data-k="wet" style="--c:#4fc3f7"><span class="e">💦</span><span class="l">Wet One</span></button>
+    <button class="t" data-k="finger" style="--c:#ffb74d"><span class="e">👉</span><span class="l">Pull My Finger</span></button>
     <button class="t" data-k="onion1" style="--c:#ff9a3c"><span class="e">🎺</span><span class="l">Classic</span></button>
     <button class="t" data-k="onion3" style="--c:#5c6bc0"><span class="e">⛈️</span><span class="l">Rumbler</span></button>
     <button class="t" data-k="onion7" style="--c:#80deea"><span class="e">🛁</span><span class="l">Bubbly</span></button>
     <button class="t" data-k="onion10" style="--c:#ffd54f"><span class="e">📯</span><span class="l">Trumpet</span></button>
-    <button class="t" data-k="onion6" style="--c:#b388ff"><span class="e">🚂</span><span class="l">Long one</span></button>
-    <button class="t" data-k="dry" style="--c:#d7ccc8"><span class="e">🏜️</span><span class="l">Dry spell</span></button>
-    <button class="t" data-k="needs-you" style="--c:#81c784"><span class="e">😬</span><span class="l">Uh oh</span></button>
-    <button class="t" data-k="poop-toot" style="--c:#a1887f"><span class="e">💩</span><span class="l">Poop toot</span></button>
+    <button class="t" data-k="onion6" style="--c:#b388ff"><span class="e">🚂</span><span class="l">Long One</span></button>
+    <button class="t" data-k="dry" style="--c:#d7ccc8"><span class="e">🏜️</span><span class="l">Dry Spell</span></button>
+    <button class="t" data-k="needs-you" style="--c:#81c784"><span class="e">😬</span><span class="l">Uh Oh</span></button>
+    <button class="t" data-k="poop-toot" style="--c:#a1887f"><span class="e">💩</span><span class="l">Poop Toot</span></button>
     <button class="t" data-k="hellacious" style="--c:#ff7043"><span class="e">🌋</span><span class="l">Hellacious</span></button>
-    <button class="t" data-k="done-long" style="--c:#ff4f9a"><span class="e">🎆</span><span class="l">Grand finale</span></button>
+    <button class="t" data-k="done-long" style="--c:#ff4f9a"><span class="e">🎆</span><span class="l">Grand Finale</span></button>
   </div>
   <div class="row ctl">
-    <button class="big" id="rnd">🎲 Surprise me</button>
+    <button class="big" id="rnd">🎲 Surprise Me</button>
     <button class="big alt" id="judgeBtn" aria-pressed="false">🏆 Judges: off</button>
     <button class="big alt stopAll">✋ Stop</button>
     <div class="seg" role="group" aria-label="Voice">
@@ -115,6 +115,11 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 .key{border:0;border-radius:18px 18px 26px 26px;box-shadow:0 8px 0 var(--sh);background:var(--kc);color:#3d1a5c;font-weight:700;font-size:clamp(16px,3vw,24px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:16px;gap:4px}
 .key:active,.key.on{transform:translateY(6px);box-shadow:0 2px 0 var(--sh)}
 .key small{font-size:13px;opacity:.7}
+.keys{position:relative}
+.key.blk{position:absolute;top:0;width:6.8%;height:58%;z-index:2;background:#2d2140;color:#fff;border-radius:0 0 12px 12px;box-shadow:0 5px 0 #000;padding-bottom:8px;font-size:12px}
+.key.blk small{opacity:.6}
+.key.blk.on,.key.blk:active{background:#5b3d7a;transform:translateY(3px);box-shadow:0 2px 0 #000}
+.key.blk.next{outline-color:var(--acc);background:var(--acc)}
 .key.next{animation:glow .8s ease-in-out infinite;outline:6px solid #fff;outline-offset:-6px}
 @keyframes glow{50%{filter:brightness(1.25);transform:translateY(-6px)}}
 .key .hold{font-size:12px;background:#fff;color:#3d1a5c;border-radius:8px;padding:1px 6px;visibility:hidden}.key.next.long .hold{visibility:visible}
@@ -122,14 +127,14 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 .lyr .hint{display:block;font-size:16px;opacity:.8}
 @media(max-width:700px){#songs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -4px;padding:2px 4px}#songs button{flex:none}#v-piano .card{padding:14px}#v-piano h2{font-size:20px;margin-bottom:6px}#v-piano .row .big{min-height:48px;font-size:16px;padding:0 14px;flex:1}.lyr{font-size:18px;margin-top:8px}}
 @media(max-width:700px){.keys{gap:5px;height:clamp(150px,calc(100dvh - 590px),300px)}.key{font-size:15px;border-radius:12px 12px 18px 18px;padding-bottom:10px}.key small{display:none}#pianoHelp{display:none}#v-piano .row .big{white-space:nowrap}}
-@media(max-width:700px) and (max-height:720px){#v-piano h2,.lyr .hint{display:none}#v-piano .row .big{font-size:14px;padding:0 10px;min-height:42px}.lyr{font-size:16px;line-height:1.5}#v-piano .card>.row:first-of-type select{min-height:40px}.keys{height:150px}}
+@media(max-width:700px) and (max-height:720px){#v-piano h2,.lyr .hint{display:none}#v-piano .row .big{font-size:14px;padding:0 10px;min-height:42px}.lyr{font-size:16px;line-height:1.5}#v-piano .card>.row:first-of-type select{min-height:40px}#v-piano .card{padding:10px 12px}#songs button{min-height:40px}}
 </style>
 <section class="view wrap" id="v-piano" hidden>
   <div class="card">
-    <h2>🎹 Fart piano</h2>
+    <h2>🎹 Fart Piano</h2>
     <div class="row"><label>Sound: <select id="pianoSound"></select></label><span class="note" id="pianoHelp">Hold a key down for a long note.</span></div>
     <div class="chips" id="songs" role="group" aria-label="Song book"></div>
-    <div class="row"><button class="big" id="sAlong">🎯 Play along</button><button class="big alt" id="sListen">👂 Listen</button><button class="big alt" id="sStop">✋ Stop</button></div>
+    <div class="row"><button class="big" id="sAlong">🎯 Play Along</button><button class="big alt" id="sListen">👂 Listen</button><button class="big alt" id="sStop">✋ Stop</button></div>
     <div class="lyr" id="lyr" aria-live="polite"></div>
   </div>
   <div class="keys" id="keys" style="margin-top:18px"></div>
@@ -151,7 +156,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 <section class="view wrap" id="v-studio" hidden>
   <div class="studio">
     <div class="card">
-      <h2>🎼 Fart composer</h2>
+      <h2>🎼 Fart Composer</h2>
       <p class="note">Hit Record, then tap buttons on the Board or Piano. Come back here to play your song.</p>
       <div class="song" id="song"></div>
       <div class="row">
@@ -167,7 +172,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
       </div>
     </div>
     <div class="card">
-      <h2>🎙 Record your own</h2>
+      <h2>🎙 Record Your Own</h2>
       <p class="note">Whoopee cushion, armpit, little brother. Saved on this device and added to the Board.</p>
       <div class="row" style="margin-top:10px"><input type="text" id="myName" placeholder="Name it" maxlength="18" style="flex:1"></div>
       <div class="emo" id="myEmo" style="margin-top:10px"></div>
@@ -194,7 +199,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
       <circle cx="150" cy="155" r="12" fill="currentColor"/>
     </svg>
     <div>
-      <h2 style="text-align:center">📢 Fart-o-meter</h2>
+      <h2 style="text-align:center">📢 Fart-o-Meter</h2>
       <div class="score" id="mScore">–</div>
       <div class="verdict" id="mVerdict">Make your best fart noise into the mic</div>
       <div class="stats"><span>Loud: <b id="mLoud">–</b></span><span>Long: <b id="mLong">–</b></span></div>
@@ -227,9 +232,10 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
   <div class="row dctl">
     <input type="text" id="suspect" placeholder="Suspect's name" maxlength="16" style="flex:0 1 200px">
     <button class="big" id="scan">🔍 Scan</button>
-    <button class="big alt" id="cloudBtn" aria-pressed="false">☁️ Stink cloud: off</button>
+    <button class="big alt" id="cloudBtn" aria-pressed="false">☁️ Stink Cloud: Off</button>
     <button class="big alt" id="snap">📸 Snap</button>
     <button class="big alt" id="flip">🔄 Flip</button>
+    <button class="big alt" id="photoMode">📸 Photo</button>
   </div>
   <div class="chips" id="cloudStyles" style="justify-content:center" role="group" aria-label="Stink cloud style">
     <button data-s="green" aria-pressed="true">🟢 Classic</button><button data-s="yellow">🟡 Eggy</button><button data-s="brown">🟤 Mud</button>
@@ -253,7 +259,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 <section class="view wrap" id="v-prank" hidden>
   <div class="prank">
     <div class="card">
-      <h2>⏱️ Delay timer</h2>
+      <h2>⏱️ Delay Timer</h2>
       <div class="chips" id="delayChips"><button data-d="10" aria-pressed="true">10 s</button><button data-d="30">30 s</button><button data-d="60">1 min</button><button data-d="300">5 min</button></div>
       <label>Sound: <select id="prankSound"></select></label>
       <div class="cd" id="delayCd"></div>
@@ -261,14 +267,14 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
       <p class="note">Keep the screen on and hide the phone face down. A locked iPhone can't play sound.</p>
     </div>
     <div class="card">
-      <h2>📳 Motion trap</h2>
+      <h2>📳 Motion Trap</h2>
       <p class="note">Put the phone on a chair or under a cushion. When someone sits or picks it up… 💨</p>
       <div class="cd" id="motionCd"></div>
       <div class="row"><button class="big" id="motionGo">🪤 Arm trap</button><button class="big alt" id="motionStop">Disarm</button></div>
       <p class="note" id="motionNote"></p>
     </div>
     <div class="card">
-      <h2>🎰 Fart roulette</h2>
+      <h2>🎰 Fart Roulette</h2>
       <p class="note">Tap the cushion and pass the phone. One tap is the big one!</p>
       <button class="cushion" id="cushion" style="margin-top:12px">TAP &amp; PASS</button>
       <div class="tension"><i id="tension"></i></div>
@@ -343,6 +349,7 @@ document.addEventListener('touchend',unlock,{passive:true});document.addEventLis
 
 let count=store.get('tootCount',0);$('cnt').textContent=count;
 function play(k,o={}){
+  if(k==='__whoop')return audio().then(()=>{const v=whoopeeStart(o.rate,ctx.currentTime+.003);v.release(ctx.currentTime+.33);return null});
   return audio().then(()=>{
     const b=bufs[k];if(!b)return null;
     const src=ctx.createBufferSource();src.buffer=b;
@@ -386,20 +393,68 @@ $('rnd').addEventListener('click',()=>{const all=[...BASE,...EXTRA],k=all[Math.f
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{rate=+b.dataset.r;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 
 /* ---------- piano ---------- */
-const NOTES=[['Do',0,'#ff8a80','A'],['Re',2,'#ffb74d','S'],['Mi',4,'#fff176','D'],['Fa',5,'#aed581','F'],['So',7,'#80deea','G'],['La',9,'#90caf9','H'],['Ti',11,'#ce93d8','J'],['Do',12,'#f48fb1','K']];
+// One chromatic octave, indexed by semitone: [name, semitone, colour, computer key, black?]
+const NOTES=[['Do',0,'#ff8a80','A'],['Do♯',1,'','W',1],['Re',2,'#ffb74d','S'],['Re♯',3,'','E',1],['Mi',4,'#fff176','D'],['Fa',5,'#aed581','F'],['Fa♯',6,'','T',1],['So',7,'#80deea','G'],['So♯',8,'','Y',1],['La',9,'#90caf9','H'],['La♯',10,'','U',1],['Ti',11,'#ce93d8','J'],['Do',12,'#f48fb1','K']];
 const fillSel=sel=>{sel.innerHTML=BASE.map(k=>`<option value="${k}">${NAMES[k].e} ${NAMES[k].l}</option>`).join('')};
-fillSel($('pianoSound'));$('pianoSound').value='onion1';
-$('keys').innerHTML=NOTES.map(([n,s,c,kb],i)=>`<button class="key" data-i="${i}" data-s="${s}" style="--kc:${c}"><span class="hold">HOLD</span>${n}<small>${kb}</small></button>`).join('');
-const KEYS=$$('.key'),holds=new Map();
+// Measured natural pitch (MIDI note) of the recordings that have a steady one; others play relative.
+const PITCH={onion3:40.88,onion7:42.25,onion1:57.05,onion6:52.01,'needs-you':54.92};
+$('pianoSound').innerHTML='<option value="whoopee">🎺 Whoopee Cushion (tuned)</option><option value="real">💨 Real Fart Keys (tuned)</option><optgroup label="Single sounds">'+BASE.map(k=>`<option value="${k}">${NAMES[k].e} ${NAMES[k].l}${PITCH[k]?' (tuned)':''}</option>`).join('')+'</optgroup>';
+$('pianoSound').value='whoopee';
+{let wi=0;$('keys').innerHTML=NOTES.map(([n,s,c,kb,blk])=>{if(blk)return `<button class="key blk" data-i="${s}" style="left:calc(${wi*12.5}% - 3.4%)"><span class="hold">HOLD</span><small>${kb}</small></button>`;wi++;return `<button class="key" data-i="${s}" style="--kc:${c};grid-column:${wi}"><span class="hold">HOLD</span>${n}<small>${kb}</small></button>`}).join('')}
+const KEYS=[];$$('.key').forEach(k=>KEYS[+k.dataset.i]=k);const holds=new Map();
+// Which sound and speed a key plays. Whoopee: modelled reed, exact pitch (Do = C3). Real: the two steady recordings,
+// alternated and pitch-corrected so Do = F2. Single sounds: tuned if they have a steady pitch (Do near its own note).
+let rr=0;
+function voice(s){
+  const v=$('pianoSound').value;
+  if(v==='whoopee')return{synth:1,freq:130.81*Math.pow(2,s/12)};
+  const M=k=>{const S=sustainFor(k);return S&&S.midi!=null?S.midi:PITCH[k]};
+  if(v==='real'){const k=['onion3','onion7'][rr++%2];return{k,r:Math.pow(2,(41+s-M(k))/12)}}
+  if(PITCH[v]){const m=M(v),root=Math.round(PITCH[v]-6);return{k:v,r:Math.pow(2,(root+s-m)/12)}}
+  return{k:v,r:Math.pow(2,s/12)};
+}
+/* Whoopee cushion model: buzzing reed (two detuned waves through a soft clip), rubber-flap flutter, breathy air,
+   a small scoop up at the start, gentle vibrato, and a deflating pitch droop on release. */
+let nzBuf=null,clip=null;
+function whoopeeStart(freq,t0){
+  if(!nzBuf){nzBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=nzBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    clip=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;clip[i]=Math.tanh(2.2*x)}}
+  const out=ctx.createGain(),am=ctx.createGain(),mix=ctx.createGain(),ws=ctx.createWaveShaper(),lp=ctx.createBiquadFilter(),pk=ctx.createBiquadFilter();
+  const o1=ctx.createOscillator(),o2=ctx.createOscillator(),o2g=ctx.createGain(),vib=ctx.createOscillator(),vg=ctx.createGain(),flap=ctx.createOscillator(),fd=ctx.createGain();
+  const nz=ctx.createBufferSource(),nf=ctx.createBiquadFilter(),ng=ctx.createGain();
+  o1.type='sawtooth';o2.type='square';o2.detune.value=-9;o2g.gain.value=.45;
+  [o1,o2].forEach(o=>{o.frequency.setValueAtTime(freq*.93,t0);o.frequency.exponentialRampToValueAtTime(freq,t0+.07)});
+  vib.frequency.value=5+Math.random()*1.2;vg.gain.value=freq*.005;vib.connect(vg);vg.connect(o1.frequency);vg.connect(o2.frequency);
+  ws.curve=clip;lp.type='lowpass';lp.frequency.value=Math.min(2800,Math.max(650,freq*7));lp.Q.value=3.5;pk.type='peaking';pk.frequency.value=420;pk.Q.value=1.1;pk.gain.value=7;
+  flap.type='triangle';flap.frequency.value=17+Math.random()*7;fd.gain.value=.3;am.gain.value=.7;flap.connect(fd);fd.connect(am.gain);
+  nz.buffer=nzBuf;nz.loop=true;nz.playbackRate.value=.8+Math.random()*.4;nf.type='bandpass';nf.frequency.value=650;nf.Q.value=.7;
+  ng.gain.setValueAtTime(.8,t0);ng.gain.exponentialRampToValueAtTime(.14,t0+.16);
+  o1.connect(mix);o2.connect(o2g);o2g.connect(mix);mix.connect(ws);ws.connect(lp);lp.connect(pk);pk.connect(am);nz.connect(nf);nf.connect(ng);ng.connect(am);am.connect(out);out.connect(master);
+  out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.62,t0+.012);out.gain.setTargetAtTime(.42,t0+.03,.09);
+  const srcs=[o1,o2,vib,flap,nz];srcs.forEach(n=>{n.start(t0);live.push(n)});
+  return{release(t){t=Math.max(t,t0+.12);out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(0,t,.06);
+    [o1,o2].forEach(o=>{o.frequency.cancelScheduledValues(t);o.frequency.setTargetAtTime(freq*.86,t,.09)});flap.frequency.setTargetAtTime(9,t,.08);
+    srcs.forEach(n=>{try{n.stop(t+.45)}catch(e){}});setTimeout(()=>{live=live.filter(x=>!srcs.includes(x));out.disconnect()},(t-ctx.currentTime+.5)*1000)}};
+}
 // Hold = proper time-stretch (WSOLA): the middle of the recording is stretched into a smooth 10-second sustain,
 // built once per sound by lining each slice up with the waveform before blending (no phasey wobble, no pitch change).
 // Press: real attack -> crossfade into the sustain -> on release, crossfade into the real ending.
 const XF=0.06,SUS={};
-function prebuild(){const ks=Object.keys(bufs).filter(k=>!SUS[k]);if(!ks.length)return;setTimeout(()=>{sustainFor($('pianoSound').value);const k=Object.keys(bufs).find(x=>!SUS[x]);if(k)sustainFor(k);prebuild()},60)}
+// YIN pitch of one frame (Hz, or 0 if no clear pitch)
+function yin(x,s,N,sr){const tmin=Math.floor(sr/700),tmax=Math.min(Math.floor(sr/55),N>>1),W=N-tmax,d=new Float32Array(tmax);let cum=0;
+  for(let t=1;t<tmax;t++){let q=0;for(let i=0;i<W;i+=2){const v=x[s+i]-x[s+i+t];q+=v*v}cum+=q;d[t]=q*t/(cum||1)}
+  for(let t=tmin;t<tmax-1;t++)if(d[t]<.2){while(t+1<tmax-1&&d[t+1]<d[t])t++;const a=d[t-1],b=d[t],c=d[t+1],den=a-2*b+c;return sr/(t+(den?(a-c)/(2*den):0))}
+  return 0}
+function prebuild(){const ks=Object.keys(bufs).filter(k=>!SUS[k]);if(!ks.length)return;setTimeout(()=>{const v=$('pianoSound').value;if(v==='real'){sustainFor('onion3');sustainFor('onion7')}else if(bufs[v])sustainFor(v);const k=Object.keys(bufs).find(x=>!SUS[x]);if(k)sustainFor(k);prebuild()},60)}
 function sustainFor(k){
   if(SUS[k])return SUS[k];const b=bufs[k];if(!b)return null;
   const sr=b.sampleRate,x=b.getChannelData(0),d=b.duration;
-  const A=Math.max(.06,d*.2),Z=Math.max(A+.12,d*.78),a=Math.floor(A*sr),z=Math.min(x.length,Math.floor(Z*sr));
+  const A=Math.max(.06,d*.2),Z=Math.max(A+.12,d*.78);let a=Math.floor(A*sr),z=Math.min(x.length,Math.floor(Z*sr)),midi=null;
+  // find the steadiest-pitched stretch (at least 0.12 s) and sustain only that, so held notes stay in tune
+  {const FN=Math.floor(sr*.05),hop=Math.floor(sr*.01),tr=[];for(let s=a;s+FN<=z;s+=hop)tr.push(yin(x,s,FN,sr));
+   const need=Math.max(4,Math.round(.12*sr/hop));let best=null;
+   for(let j=0;j+need<=tr.length;j++){const w=tr.slice(j,j+need);if(w.some(f=>!f))continue;const l=w.map(f=>Math.log2(f)),m=l.reduce((p,q)=>p+q)/l.length,sd=Math.sqrt(l.reduce((p,q)=>p+(q-m)**2,0)/l.length);if(!best||sd<best.sd)best={j,sd,m}}
+   if(best&&best.sd<.06){a=a+best.j*hop;z=Math.min(x.length,a+(need-1)*hop+FN);midi=69+12*(best.m-Math.log2(440))}}
   const N=Math.min(2048,Math.max(256,(z-a)>>1&~1)),H=N>>1,tol=Math.min(400,H>>1),outLen=Math.floor(sr*8),y=new Float32Array(outLen+N);
   const w=new Float32Array(N);for(let i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/N);
   let p=a,dir=1,prev=a,speed=.35,o=0;const lo=a,hi=z-N-1;
@@ -420,16 +475,21 @@ function sustainFor(k){
   const gg=new Float32Array(nW);for(let j=0;j<nW;j++)gg[j]=Math.min(4,Math.max(.3,Math.pow(mean/Math.max(sm[j],1e-5),.7)));
   for(let i=0;i<nW*W;i++){const f=i/W-.5,j=Math.max(0,Math.min(nW-2,Math.floor(f))),u=Math.max(0,Math.min(1,f-j));od[i]*=gg[j]*(1-u)+gg[j+1]*u}
   for(let i=0;i<outLen;i++)od[i]=Math.max(-1,Math.min(1,od[i]));
-  return SUS[k]={buf:ob,A,Z};
+  // re-measure the finished sustain itself (median of many frames) and tune to that
+  if(midi!=null){const FN=Math.floor(sr*.05),fs=[];for(let s=Math.floor(sr*.1);s+FN<outLen&&fs.length<40;s+=Math.floor(sr*.15)){const f=yin(od,s,FN,sr);if(f)fs.push(f)}
+    if(fs.length>=8){fs.sort((p,q)=>p-q);const fm=fs[fs.length>>1],m2=69+12*Math.log2(fm/440);if(Math.abs(m2-midi)<1.5)midi=m2}}
+  return SUS[k]={buf:ob,A,Z,midi};
 }
-$('pianoSound').addEventListener('change',()=>{if(ctx)audio().then(()=>{sustainFor($('pianoSound').value);prebuild()})});
+$('pianoSound').addEventListener('change',()=>{if(ctx)audio().then(prebuild)});
 function holdStart(i,from){
   const el=KEYS[i];if(holds.has(el))return;el.classList.add('on');const h={};holds.set(el,h);
   if(!from)along(i);
   audio().then(()=>{
     if(ctx.state!=='running'){h.dead=1;if(h.up)holdEnd(i);return}
-    const k=$('pianoSound').value,b=bufs[k];if(!b)return;
-    const r=Math.pow(2,NOTES[i][1]/12),t0=ctx.currentTime+.003;
+    const P=voice(NOTES[i][1]),t0=ctx.currentTime+.003;
+    if(P.synth){h.v=whoopeeStart(P.freq,t0);h.b=1;h.cap=setTimeout(()=>holdEnd(i),7000);
+      count++;$('cnt').textContent=count;store.set('tootCount',count);if(song.rec&&!from)logNote('__whoop',P.freq);if(h.up)holdEnd(i);return}
+    const k=P.k,b=bufs[k];if(!b)return;const r=P.r;
     h.b=b;h.r=r;const d=b.duration,A0=Math.max(.06,d*.2);h.sustainAt=t0+A0/r;
     h.out=ctx.createGain();h.out.connect(master);h.g1=ctx.createGain();h.g1.connect(h.out);
     const full=ctx.createBufferSource();full.buffer=b;full.playbackRate.value=r;full.connect(h.g1);full.start(t0);h.full=full;track(full);
@@ -449,7 +509,8 @@ function holdEnd(i){
   const el=KEYS[i],h=holds.get(el);if(!h)return;h.up=1;
   if(!h.b&&!h.dead)return;
   holds.delete(el);el.classList.remove('on');h.released=1;clearTimeout(h.wait);clearTimeout(h.cap);
-  if(h.dead){play($('pianoSound').value,{rate:Math.pow(2,NOTES[i][1]/12),exact:true});return}
+  if(h.dead){const P=voice(NOTES[i][1]);P.synth?play('__whoop',{rate:P.freq}):play(P.k,{rate:P.r,exact:true});return}
+  if(h.v){h.v.release(ctx.currentTime+.005);return}
   if(!h.started)return; // short press: the whole recording plays out naturally
   const t=Math.max(ctx.currentTime+.01,h.started+XF),tail=ctx.createBufferSource(),tg=ctx.createGain();
   tail.buffer=h.b;tail.playbackRate.value=h.r;tg.gain.setValueAtTime(0,t);tg.gain.linearRampToValueAtTime(1,t+XF);
@@ -463,23 +524,33 @@ document.addEventListener('keydown',e=>{if(cur!=='piano'||e.repeat||/INPUT|SELEC
 document.addEventListener('keyup',e=>{const i=NOTES.findIndex(n=>n[3]===e.key.toUpperCase());if(i>=0)holdEnd(i)});
 
 /* song book: notes (- = long, hold it) and one lyric syllable per note; all public-domain tunes */
-const NI={"Do":0,"Re":1,"Mi":2,"Fa":3,"So":4,"La":5,"Ti":6,"Do'":7};
+const NI={"Do":0,"Do#":1,"Re":2,"Re#":3,"Mi":4,"Fa":5,"Fa#":6,"So":7,"So#":8,"La":9,"La#":10,"Ti":11,"Do'":12};
 const SONGS=[
- ['🐑 Mary had a little lamb',"Mi Re Do Re Mi Mi Mi- Re Re Re- Mi So So- Mi Re Do Re Mi Mi Mi Mi Re Re Mi Re Do-","Ma ry had a lit tle lamb, lit tle lamb, lit tle lamb, Ma ry had a lit tle lamb, its fleece was white as snow."],
- ['⭐ Twinkle twinkle',"Do Do So So La La So- Fa Fa Mi Mi Re Re Do- So So Fa Fa Mi Mi Re- So So Fa Fa Mi Mi Re- Do Do So So La La So- Fa Fa Mi Mi Re Re Do-","Twin kle twin kle lit tle star, how I won der what you are. Up a bove the world so high, like a dia mond in the sky. Twin kle twin kle lit tle star, how I won der what you are."],
- ['🥯 Hot cross buns',"Mi Re Do- Mi Re Do- Do Do Do Do Re Re Re Re Mi Re Do-","Hot cross buns, hot cross buns, one a pen ny, two a pen ny, hot cross buns!"],
- ['🚣 Row your boat',"Do- Do- Do Re Mi- Mi Re Mi Fa So- Do' Do' Do' So So So Mi Mi Mi Do Do Do So Fa Mi Re Do-","Row, row, row your boat, gent ly down the stream. Mer ri ly mer ri ly mer ri ly mer ri ly, life is but a dream."],
- ['🔔 Jingle bells',"Mi Mi Mi- Mi Mi Mi- Mi So Do Re Mi- Fa Fa Fa Fa Fa Mi Mi Mi Mi Re Re Mi Re- So-","Jin gle bells, jin gle bells, jin gle all the way! Oh what fun it is to ride in a one horse o pen sleigh!"],
- ['🎻 Ode to joy',"Mi Mi Fa So So Fa Mi Re Do Do Re Mi Mi- Re Re- Mi Mi Fa So So Fa Mi Re Do Do Re Mi Re- Do Do-","♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪"]
+ ['🐑 Mary Had a Little Lamb',"Mi Re Do Re Mi Mi Mi- Re Re Re- Mi So So- Mi Re Do Re Mi Mi Mi Mi Re Re Mi Re Do-","Ma ry had a lit tle lamb, lit tle lamb, lit tle lamb, Ma ry had a lit tle lamb, its fleece was white as snow."],
+ ['⭐ Twinkle Twinkle',"Do Do So So La La So- Fa Fa Mi Mi Re Re Do- So So Fa Fa Mi Mi Re- So So Fa Fa Mi Mi Re- Do Do So So La La So- Fa Fa Mi Mi Re Re Do-","Twin kle twin kle lit tle star, how I won der what you are. Up a bove the world so high, like a dia mond in the sky. Twin kle twin kle lit tle star, how I won der what you are."],
+ ['🥯 Hot Cross Buns',"Mi Re Do- Mi Re Do- Do Do Do Do Re Re Re Re Mi Re Do-","Hot cross buns, hot cross buns, one a pen ny, two a pen ny, hot cross buns!"],
+ ['🚣 Row Your Boat',"Do- Do- Do Re Mi- Mi Re Mi Fa So- Do' Do' Do' So So So Mi Mi Mi Do Do Do So Fa Mi Re Do-","Row, row, row your boat, gent ly down the stream. Mer ri ly mer ri ly mer ri ly mer ri ly, life is but a dream."],
+ ['🔔 Jingle Bells',"Mi Mi Mi- Mi Mi Mi- Mi So Do Re Mi- Fa Fa Fa Fa Fa Mi Mi Mi Mi Re Re Mi Re- So-","Jin gle bells, jin gle bells, jin gle all the way! Oh what fun it is to ride in a one horse o pen sleigh!"],
+ ['🎂 Happy Birthday',"Do Do Re- Do Fa Mi- Do Do Re- Do So Fa- Do Do Do' La Fa Mi Re- La# La# La Fa So Fa-","Hap py birth day to you, hap py birth day to you, hap py birth day dear some one, hap py birth day to you!"],
+ ['🐮 Old MacDonald',"Do Do Do So La La So- Mi Mi Re Re Do-","Old Mac Don ald had a farm, E I E I O!"],
+ ['🌉 London Bridge',"So La So Fa Mi Fa So- Re Mi Fa- Mi Fa So- So La So Fa Mi Fa So- Re- So- Mi Do-","Lon don bridge is fall ing down, fall ing down, fall ing down. Lon don bridge is fall ing down, my fair la dy."],
+ ['🎷 When the Saints',"Do Mi Fa So- Do Mi Fa So- Do Mi Fa So Mi Do Mi Re- Mi Mi Re Do Do Mi So So Fa Fa- Mi Fa So Mi Do Re Do-","Oh when the saints go march ing in, oh when the saints go march ing in. Oh Lord I want to be in that num ber, when the saints go march ing in!"],
+ ['🌙 Brahms Lullaby',"Mi Mi So- Mi Mi So- Mi So Do' Ti- La La So- Re Mi Fa- Re Re Mi Fa- Re Fa Ti La So Ti Do'-","♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪"],
+ ['🎻 Ode to Joy',"Mi Mi Fa So So Fa Mi Re Do Do Re Mi Mi- Re Re- Mi Mi Fa So So Fa Mi Re Do Do Re Mi Re- Do Do-","♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪ ♪"]
 ].map(([name,n,l])=>({name,notes:n.split(' ').map(x=>({i:NI[x.replace('-','')],long:x.endsWith('-')})),words:l.split(' ')}));
 let pick=0,mode=null,pos=0,lT=[];
 $('songs').innerHTML=SONGS.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${s.name}</button>`).join('');
 $('songs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.i;$$('#songs button').forEach(x=>x.setAttribute('aria-pressed',x===b));songStop();drawLyr()});
+// size the keyboard to the space left above the tab bar, on any screen
+function fitKeys(){const K=$('keys');if(cur!=='piano'||!K.offsetParent)return;const top=K.getBoundingClientRect().top,tab=document.querySelector('.tabs').offsetHeight;
+  K.style.height=Math.max(140,Math.min(560,innerHeight-top-tab-18))+'px'}
+addEventListener('resize',()=>requestAnimationFrame(fitKeys));
 function drawLyr(){
   const s=SONGS[pick];
-  const small=innerWidth<700,a=small?Math.max(0,(mode?pos:0)-3):0,z=small?a+11:s.words.length;
+  const small=innerWidth<700,short=innerHeight<720,a=small?Math.max(0,(mode?pos:0)-(short?1:3)):0,z=small?a+(short?6:11):s.words.length;
   $('lyr').innerHTML=(a>0?'… ':'')+s.words.slice(a,z).map((w,j)=>{const i=a+j;return `<span class="${i<pos&&mode?'done':''}${i===pos&&mode?' now':''}">${w}</span>`}).join(' ')+(z<s.words.length?' …':'')+(mode==='along'&&pos<s.notes.length?`<span class="hint">Next: ${NOTES[s.notes[pos].i][0]}${s.notes[pos].long?' (hold it!)':''}</span>`:'');
   KEYS.forEach(k=>k.classList.remove('next','long'));
+  requestAnimationFrame(fitKeys);
   if(mode==='along'&&pos<s.notes.length){const k=KEYS[s.notes[pos].i];k.classList.add('next');if(s.notes[pos].long)k.classList.add('long')}
 }
 function along(i){
@@ -494,14 +565,14 @@ $('sListen').addEventListener('click',async()=>{
   songStop();await audio();mode='listen';pos=0;drawLyr();let t=0;const beat=380;
   SONGS[pick].notes.forEach((n,j)=>{const len=n.long?beat*2:beat;
     lT.push(setTimeout(()=>{pos=j;drawLyr();holdStart(n.i,1)},t));lT.push(setTimeout(()=>holdEnd(n.i),t+len*.85));t+=len;});
-  lT.push(setTimeout(()=>{mode=null;pos=0;drawLyr();say('Your turn! Tap 🎯 Play along')},t+300));
+  lT.push(setTimeout(()=>{mode=null;pos=0;drawLyr();say('Your turn! Tap 🎯 Play Along')},t+300));
 });
 $('sStop').addEventListener('click',songStop);
 drawLyr();
 
 /* ---------- composer ---------- */
 const song={rec:false,t0:0,notes:store.get('songNow',[]),loop:false,timers:[]};
-function emojiFor(k){return NAMES[k]?NAMES[k].e:(mine.find(m=>'u_'+m.id===k)||{}).emoji||'💨'}
+function emojiFor(k){if(k==='__whoop')return '🎺';return NAMES[k]?NAMES[k].e:(mine.find(m=>'u_'+m.id===k)||{}).emoji||'💨'}
 function drawSong(){$('song').innerHTML=song.notes.slice(-60).map(n=>`<span>${emojiFor(n.k)}</span>`).join('');store.set('songNow',song.notes)}
 function logNote(k,r){if(!song.notes.length)song.t0=performance.now();song.notes.push({k,r,t:Math.round(performance.now()-song.t0)});drawSong();say('Recording… '+song.notes.length+' toots')}
 $('cRec').addEventListener('click',e=>{
@@ -596,7 +667,7 @@ function meterClip(){
     const t0=performance.now(),tick=()=>{const k=Math.floor((performance.now()-t0)/50);if(k<a.env.length){$('needle').style.transform=`rotate(${-90+Math.min(180,a.env[k]*600)}deg)`;requestAnimationFrame(tick)}else{$('mNote').textContent='';meterResult(a.peak,a.above)}};tick();
   });
 }
-if(inFrame)$('mGo').textContent='🎤 Record a fart';
+if(inFrame)$('mGo').textContent='🎤 Record a Fart';
 $('mGo').addEventListener('click',async()=>{
   const go=$('mGo');if(go.disabled)return;
   if(inFrame){meterClip();return}
@@ -621,41 +692,46 @@ $('mGo').addEventListener('click',async()=>{
 /* ---------- detector ---------- */
 const vid=$('vid'),ov=$('ov'),g=ov.getContext('2d'),gd=$('gd'),gg=gd.getContext('2d');let cStyle='green';
 const STY=['green','yellow','brown','rainbow','gas','flies','poop','lines'];
-let stream=null,facing='user',detector=null,face=null,scan=null,cloudOn=false,parts=[],loopOn=false,mpTried=false,photo=null,pFace=null;
+let stream=null,facing='user',detector=null,face={},scan=null,cloudOn=false,parts=[],loopOn=false,mpTried=false,photo=null,pFace=null;
 async function loadMP(){
   if(mpTried)return;mpTried=true;
   try{
     const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
     const {FilesetResolver,FaceDetector}=await import(V+'/vision_bundle.mjs');
     const fs=await FilesetResolver.forVisionTasks(V+'/wasm');
-    detector=await FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',delegate:'GPU'},runningMode:'VIDEO'});
+    detector=await FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',delegate:'CPU'},runningMode:'VIDEO',minDetectionConfidence:.5});
   }catch(e){detector=null;$('detNote').textContent='Face tracking needs the internet the first time. Scanning the middle of the picture instead.'}
 }
 async function camOn(){
   try{
     stream&&stream.getTracks().forEach(t=>t.stop());
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:960},height:{ideal:1280}},audio:false});
-    vid.srcObject=stream;await vid.play();vid.classList.toggle('mir',facing==='user');$('camOff').hidden=true;audio();
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:640},height:{ideal:640},frameRate:{ideal:30,max:30}},audio:false});
+    photo=null;vid.srcObject=stream;await vid.play();vid.classList.toggle('mir',facing==='user');$('camOff').hidden=true;audio();
     loadMP();if(!loopOn){loopOn=true;requestAnimationFrame(frame)}
   }catch(e){$('camNote').textContent='Live camera isn\'t allowed here, so use photo mode: snap a picture, tap the suspect\'s face, then Scan.';$('camStart').hidden=true;$('photoBtn').hidden=false}
 }
 $('photoBtn').addEventListener('click',pickPhoto);
+$('photoMode').addEventListener('click',()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}pickPhoto()});
 $('photoIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{photo=im;pFace=null;scan=null;parts=[];$('camOff').hidden=true;audio();$('detNote').textContent='Tap the suspect\'s face, then Scan. Flip takes a new photo.';if(!loopOn){loopOn=true;requestAnimationFrame(frame)}};im.src=URL.createObjectURL(f);e.target.value=''});
 function toCanvas(ev){const r=ov.getBoundingClientRect(),W=ov.width,H=ov.height,s=Math.max(r.width/W,r.height/H);return{x:(ev.clientX-r.left-(r.width-W*s)/2)/s,y:(ev.clientY-r.top-(r.height-H*s)/2)/s}}
 // Inside a Claude artifact (an embedded frame) live video is blocked, so go straight to the photo camera.
 const photoFirst=inFrame;
 function pickPhoto(){$('photoIn').setAttribute('capture',facing);$('photoIn').click()}
-if(photoFirst){$('camStart').textContent='📸 Take a photo';$('camOff').querySelector('p').textContent='Snap a suspect, tap their face, then Scan.'}
+if(photoFirst){$('camStart').textContent='📸 Take a Photo';$('camOff').querySelector('p').textContent='Snap a suspect, tap their face, then Scan.'}
 $('camStart').addEventListener('click',()=>photoFirst?pickPhoto():camOn());
 $('flip').addEventListener('click',()=>{facing=facing==='user'?'environment':'user';if(stream)camOn();else if(photo||photoFirst)pickPhoto()});
-let lastDet=0;
+let lastDet=0;const small=document.createElement('canvas'),sg=small.getContext('2d',{willReadFrequently:true});
 function getFace(W,H){
   const now=performance.now();
-  if(photo)return pFace||{x:W*.3,y:H*.22,w:W*.4,h:H*.32};
-  if(detector&&vid.readyState>=2&&now-lastDet>60){lastDet=now;try{const r=detector.detectForVideo(vid,now);const d=r.detections&&r.detections[0];
-    if(d){let {originX:x,originY:y,width:w,height:h}=d.boundingBox;if(facing==='user')x=W-x-w;
-      face=face?{x:face.x*.6+x*.4,y:face.y*.6+y*.4,w:face.w*.6+w*.4,h:face.h*.6+h*.4,seen:now}:{x,y,w,h,seen:now}}}catch(e){}}
-  if(face&&now-face.seen<800)return face;
+  if(photo&&!stream)return pFace||{x:W*.3,y:H*.22,w:W*.4,h:H*.32};
+  // find the face on a small copy of the frame ~9 times a second (light on phones), then glide the box smoothly
+  if(detector&&vid.readyState>=2&&now-lastDet>110){lastDet=now;try{
+    const sc=256/Math.max(W,H);small.width=Math.round(W*sc);small.height=Math.round(H*sc);sg.drawImage(vid,0,0,small.width,small.height);
+    const r=detector.detectForVideo(small,now),d=r.detections&&r.detections[0];
+    if(d){let {originX:x,originY:y,width:w,height:h}=d.boundingBox;x/=sc;y/=sc;w/=sc;h/=sc;if(facing==='user')x=W-x-w;
+      face.t={x,y,w,h};face.seen=now;if(face.x==null)Object.assign(face,face.t)}}catch(e){}}
+  if(face.t){const k=.18;for(const q of ['x','y','w','h'])face[q]+=(face.t[q]-face[q])*k}
+  if(face.x!=null&&now-face.seen<1500)return face;
   return detector?null:{x:W*.3,y:H*.25,w:W*.4,h:H*.35};
 }
 const COL={green:['#7ed957','#b5f28f'],yellow:['#e8d33f','#fff59d'],brown:['#8d6e63','#bcaaa4']};
@@ -716,7 +792,7 @@ function frame(){
 $('scan').addEventListener('click',()=>{if(!stream&&!photo){photoFirst?pickPhoto():camOn();return}scan={t0:performance.now(),lvl:30+Math.round(Math.random()*70),name:$('suspect').value.trim().slice(0,16)};play('onion9',{rate:.8,exact:true})});
 $('cloudStyles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cStyle=b.dataset.s;$$('#cloudStyles button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   if(!cloudOn)$('cloudBtn').click();else if(ov.width)cloudPuff(10,getFace(ov.width,ov.height),ov.width,ov.height)});
-$('cloudBtn').addEventListener('click',e=>{cloudOn=!cloudOn;e.currentTarget.textContent='☁️ Stink cloud: '+(cloudOn?'on':'off');if(cloudOn&&!stream&&!photo)photoFirst?pickPhoto():camOn()});
+$('cloudBtn').addEventListener('click',e=>{cloudOn=!cloudOn;e.currentTarget.textContent='☁️ Stink Cloud: '+(cloudOn?'On':'Off');if(cloudOn&&!stream&&!photo)photoFirst?pickPhoto():camOn()});
 $('cam').addEventListener('click',e=>{if(e.target.closest('button,input'))return;const W=ov.width,H=ov.height;
   if(photo&&!stream){const c=toCanvas(e),s=Math.min(W,H)*.38;pFace={x:c.x-s/2,y:c.y-s*.55,w:s,h:s*1.15};play('onion8',{rate:1.4,exact:true});if(!cloudOn)return}
   if(!(stream||photo)||!cloudOn)return;cloudPuff(14,getFace(W,H),W,H);play(BASE[Math.floor(Math.random()*10)])});
@@ -781,8 +857,8 @@ let cur='board';
 function show(v){cur=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);
   if(v!=='detect'&&stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('camOff').hidden=false}
   if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='piano')audio().then(prebuild)}));
-const h=location.hash.slice(1);if(['piano','studio','meter','detect','prank'].includes(h))show(h);
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='piano'){requestAnimationFrame(fitKeys);audio().then(prebuild)}}));
+const h=location.hash.slice(1);if(['piano','studio','meter','detect','prank'].includes(h)){show(h);requestAnimationFrame(fitKeys)}
 }
 </script>
 </body>
