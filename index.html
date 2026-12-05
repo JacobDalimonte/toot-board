@@ -43,6 +43,13 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 .count{background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;box-shadow:0 4px 0 var(--sh);white-space:nowrap}
 .count b{color:var(--acc);font-size:1.2em}
 .msg:empty{display:none}
+h1{transform-origin:0 100%}
+h1.toot{animation:squash .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes squash{25%{transform:scale(1.07,.86)}55%{transform:scale(.97,1.06)}}
+.tpuff{position:fixed;font-size:30px;pointer-events:none;z-index:60;animation:tpuff 1s ease-out forwards}
+@keyframes tpuff{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + 46px),-90%) scale(1.5);opacity:0}}
+.cd:empty{min-height:0;margin:4px 0}
+.row+.note{margin-top:14px}
 .msg{min-height:1.4em;font-weight:700;font-size:18px;text-align:center;padding:4px 14px}
 .combo{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font:700 clamp(40px,10vw,80px)/1 Fredoka,sans-serif;color:var(--acc);-webkit-text-stroke:3px #fff;pointer-events:none;z-index:50;animation:pop .6s ease-out forwards}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}30%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
@@ -62,7 +69,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 .t{position:relative;border:0;border-radius:24px;background:var(--card);box-shadow:0 7px 0 var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;transition:transform .08s,box-shadow .08s}
 .t::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c,#ccc);opacity:.28;pointer-events:none}
 .t:active,.t.on{transform:translateY(5px);box-shadow:0 2px 0 var(--sh)}
-.t .e{font-size:clamp(38px,6.5vw,64px);line-height:1;position:relative}
+.t .e{font-size:clamp(38px,min(6.5vw,8dvh),84px);line-height:1;position:relative}
 .t .l{font-weight:700;font-size:clamp(15px,2vw,21px);text-align:center;position:relative}
 .t.on .e{animation:wob .35s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.18,.86) rotate(-6deg)}60%{transform:scale(.9,1.12) rotate(5deg)}}
@@ -541,6 +548,13 @@ $('songs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function fitKeys(){const K=$('keys');if(cur!=='piano'||!K.offsetParent)return;const top=K.getBoundingClientRect().top,tab=document.querySelector('.tabs').offsetHeight;
   K.style.height=Math.max(140,Math.min(560,innerHeight-top-tab-18))+'px'}
 addEventListener('resize',()=>requestAnimationFrame(fitKeys));
+function fitGrid(){const G=$('grid');if(!G||!G.offsetParent)return;const n=G.children.length,cols=getComputedStyle(G).gridTemplateColumns.split(' ').length,rows=Math.ceil(n/cols),gap=parseFloat(getComputedStyle(G).rowGap)||12,
+  avail=document.querySelector('.tabs').getBoundingClientRect().top-G.getBoundingClientRect().top-window.scrollY*0-16;
+  G.style.gridAutoRows=Math.round(Math.max(84,Math.min(210,(avail-gap*(rows-1)-7)/rows)))+'px'}
+addEventListener('resize',()=>requestAnimationFrame(fitGrid));requestAnimationFrame(fitGrid);
+{const H=document.querySelector('h1');let last=0;new MutationObserver(()=>{const now=performance.now();H.classList.remove('toot');void H.offsetWidth;H.classList.add('toot');
+  if(now-last<350||matchMedia('(prefers-reduced-motion:reduce)').matches)return;last=now;const r=H.getBoundingClientRect(),rr=document.createRange();rr.selectNodeContents(H);const tr=rr.getBoundingClientRect();
+  const p=document.createElement('span');p.className='tpuff';p.textContent='💨';p.setAttribute('aria-hidden','true');p.style.left=(tr.right+22)+'px';p.style.top=(r.top+r.height/2)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}).observe($('cnt'),{childList:true,characterData:true,subtree:true})}
 function drawLyr(){
   const s=SONGS[pick];
   const small=innerWidth<700,short=innerHeight<720,a=small?Math.max(0,(mode?pos:0)-(short?1:3)):0,z=small?a+(short?6:11):s.words.length;
@@ -843,7 +857,7 @@ let cur='board';
 function show(v){cur=v;msg.textContent=({board:'Tap Any Button!',piano:'Tap a Key, or Hold It for a Long Note'})[v]||'';$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);
   if(v!=='detect'&&stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('camOff').hidden=false}
   if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='piano'){requestAnimationFrame(fitKeys);audio().then(prebuild)}if(b.dataset.v==='tap')requestAnimationFrame(fitTap)}));
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='piano'){requestAnimationFrame(fitKeys);audio().then(prebuild)}if(b.dataset.v==='tap')requestAnimationFrame(fitTap);if(b.dataset.v==='board')requestAnimationFrame(fitGrid)}));
 const h=location.hash.slice(1);if(['piano','studio','tap','detect','prank'].includes(h)){show(h);requestAnimationFrame(fitKeys);requestAnimationFrame(fitTap)}
 }
 </script>
