@@ -290,7 +290,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 .nfy body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .nfy .tabs{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 </style>
-<p class="cred">Recordings: npm packages terminalfart (Apache-2.0), fart / fartscroll.js (MIT, sounds from Sounddogs), pull-my-finger (MIT, sound from SoundJay). Face tracking: Google MediaPipe. For family fun, not for sale.</p>
+<!-- Credits: recordings from npm packages terminalfart (Apache-2.0), fart / fartscroll.js (MIT, sounds from Sounddogs), pull-my-finger (MIT, sound from SoundJay). Face tracking: Google MediaPipe (Apache-2.0). Font: Fredoka (SIL OFL). For family fun, not for sale. -->
 <nav class="tabs" aria-label="Modes">
   <button data-v="board" aria-current="true"><span>💨</span>Board</button>
   <button data-v="piano"><span>🎹</span>Piano</button>
@@ -388,47 +388,69 @@ const fillSel=sel=>{sel.innerHTML=BASE.map(k=>`<option value="${k}">${NAMES[k].e
 fillSel($('pianoSound'));$('pianoSound').value='onion1';
 $('keys').innerHTML=NOTES.map(([n,s,c,kb],i)=>`<button class="key" data-i="${i}" data-s="${s}" style="--kc:${c}"><span class="hold">HOLD</span>${n}<small>${kb}</small></button>`).join('');
 const KEYS=$$('.key'),holds=new Map();
-// Hold = granular stretch: the real attack plays, then overlapping slices from the middle of the fart
-// (random spots, tiny pitch wobble, smooth crossfades) sustain it, then the real ending plays on release.
-const G=0.12,HOP=0.06;
-function grain(h,t){
-  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=h.b;s.playbackRate.value=h.r*(1+(Math.random()-.5)*.03);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+G/2);g.gain.linearRampToValueAtTime(0,t+G);s.connect(g);g.connect(h.out);
-  const span=Math.max(0,(h.Z-h.A)-G*h.r);s.start(t,h.A+Math.random()*span,G*h.r+.02);
-  live.push(s);s.onended=()=>{live=live.filter(x=>x!==s);g.disconnect()};
+// Hold = proper time-stretch (WSOLA): the middle of the recording is stretched into a smooth 10-second sustain,
+// built once per sound by lining each slice up with the waveform before blending (no phasey wobble, no pitch change).
+// Press: real attack -> crossfade into the sustain -> on release, crossfade into the real ending.
+const XF=0.06,SUS={};
+function sustainFor(k){
+  if(SUS[k])return SUS[k];const b=bufs[k];if(!b)return null;
+  const sr=b.sampleRate,x=b.getChannelData(0),d=b.duration;
+  const A=Math.max(.06,d*.2),Z=Math.max(A+.12,d*.78),a=Math.floor(A*sr),z=Math.min(x.length,Math.floor(Z*sr));
+  const N=Math.min(2048,Math.max(256,(z-a)>>1&~1)),H=N>>1,tol=Math.min(400,H>>1),outLen=Math.floor(sr*10),y=new Float32Array(outLen+N);
+  const w=new Float32Array(N);for(let i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/N);
+  let p=a,dir=1,prev=a,speed=.35,o=0;const lo=a,hi=z-N-1;
+  while(o<outLen){
+    let best=Math.max(lo,Math.min(hi,Math.round(p)));
+    if(o>0){const nat=prev+H;let bc=-1e9;
+      for(let c=Math.max(lo,best-tol);c<=Math.min(hi,best+tol);c+=2){let s=0;for(let i=0;i<H;i+=2)s+=x[c+i]*x[nat+i];if(s>bc){bc=s;best=c}}}
+    for(let i=0;i<N;i++)y[o+i]+=x[best+i]*w[i];
+    prev=best;o+=H;p+=dir*H*speed;if(p>=hi){p=hi;dir=-1}if(p<=lo){p=lo;dir=1}
+  }
+  // match loudness to the original middle
+  let r0=0,r1=0;for(let i=a;i<z;i++)r0+=x[i]*x[i];r0=Math.sqrt(r0/(z-a));for(let i=N;i<outLen;i++)r1+=y[i]*y[i];r1=Math.sqrt(r1/(outLen-N))||1;
+  const g=r0/r1,ob=ctx.createBuffer(1,outLen,sr),od=ob.getChannelData(0);for(let i=0;i<outLen;i++)od[i]=y[i]*g;
+  // even out the puff-by-puff pulsing so a held note is a steady tone (70% levelling, gain limited)
+  const W=Math.floor(sr*.01),nW=Math.floor(outLen/W),env=new Float32Array(nW);let tot=0;
+  for(let j=0;j<nW;j++){let s=0;for(let i=j*W;i<(j+1)*W;i++)s+=od[i]*od[i];env[j]=Math.sqrt(s/W);tot+=env[j]}
+  const mean=tot/nW||1e-6,sm=new Float32Array(nW);for(let j=0;j<nW;j++){let s=0,c=0;for(let q=Math.max(0,j-2);q<=Math.min(nW-1,j+2);q++){s+=env[q];c++}sm[j]=s/c}
+  const gg=new Float32Array(nW);for(let j=0;j<nW;j++)gg[j]=Math.min(4,Math.max(.3,Math.pow(mean/Math.max(sm[j],1e-5),.7)));
+  for(let i=0;i<nW*W;i++){const f=i/W-.5,j=Math.max(0,Math.min(nW-2,Math.floor(f))),u=Math.max(0,Math.min(1,f-j));od[i]*=gg[j]*(1-u)+gg[j+1]*u}
+  for(let i=0;i<outLen;i++)od[i]=Math.max(-1,Math.min(1,od[i]));
+  return SUS[k]={buf:ob,A,Z};
 }
-function tickHold(h){
-  if(h.released)return;const now=ctx.currentTime;
-  if(now<h.sustainAt-.12)return;
-  if(!h.started){h.started=1;h.next=h.sustainAt-G/2;h.g1.gain.setValueAtTime(1,h.sustainAt-G/2);h.g1.gain.linearRampToValueAtTime(0,h.sustainAt+G/2)}
-  while(h.next<now+.12){grain(h,h.next);h.next+=HOP}
-}
+$('pianoSound').addEventListener('change',()=>{if(ctx)audio().then(()=>sustainFor($('pianoSound').value))});
 function holdStart(i,from){
   const el=KEYS[i];if(holds.has(el))return;el.classList.add('on');const h={};holds.set(el,h);
   if(!from)along(i);
   audio().then(()=>{
-    if(h.released&&!h.up)return;
     if(ctx.state!=='running'){h.dead=1;if(h.up)holdEnd(i);return}
-    const k=$('pianoSound').value,b=bufs[k];if(!b)return;
+    const k=$('pianoSound').value,b=bufs[k];if(!b)return;const S=sustainFor(k);
     const r=Math.pow(2,NOTES[i][1]/12),t0=ctx.currentTime+.005;
-    h.b=b;h.r=r;h.A=b.duration*.3;h.Z=b.duration*.68;h.sustainAt=t0+h.A/r;
+    h.b=b;h.r=r;h.S=S;h.sustainAt=t0+S.A/r;
     h.out=ctx.createGain();h.out.connect(master);h.g1=ctx.createGain();h.g1.connect(h.out);
-    const full=ctx.createBufferSource();full.buffer=b;full.playbackRate.value=r;full.connect(h.g1);full.start(t0);live.push(full);
-    full.onended=()=>{live=live.filter(x=>x!==full)};h.full=full;
-    h.timer=setInterval(()=>tickHold(h),25);h.cap=setTimeout(()=>holdEnd(i),8000);
+    const full=ctx.createBufferSource();full.buffer=b;full.playbackRate.value=r;full.connect(h.g1);full.start(t0);h.full=full;track(full);
+    h.wait=setTimeout(()=>{ if(h.released)return;
+      const t=Math.max(ctx.currentTime+.01,h.sustainAt-XF/2);h.started=t;
+      const s=ctx.createBufferSource(),sg=ctx.createGain();s.buffer=S.buf;s.playbackRate.value=r;sg.gain.setValueAtTime(0,t);sg.gain.linearRampToValueAtTime(1,t+XF);
+      s.connect(sg);sg.connect(h.out);s.start(t);track(s);h.sus=s;h.sg=sg;
+      h.g1.gain.setValueAtTime(1,t);h.g1.gain.linearRampToValueAtTime(0,t+XF);full.stop(t+XF+.02);
+    },Math.max(0,(h.sustainAt-ctx.currentTime-.08)*1000));
+    h.cap=setTimeout(()=>holdEnd(i),9000/r);
     count++;$('cnt').textContent=count;store.set('tootCount',count);if(song.rec&&!from)logNote(k,r);
     if(h.up)holdEnd(i);
   });
 }
+function track(s){live.push(s);s.onended=()=>{live=live.filter(x=>x!==s)}}
 function holdEnd(i){
   const el=KEYS[i],h=holds.get(el);if(!h)return;h.up=1;
   if(!h.b&&!h.dead)return;
-  holds.delete(el);el.classList.remove('on');h.released=1;clearInterval(h.timer);clearTimeout(h.cap);
+  holds.delete(el);el.classList.remove('on');h.released=1;clearTimeout(h.wait);clearTimeout(h.cap);
   if(h.dead){play($('pianoSound').value,{rate:Math.pow(2,NOTES[i][1]/12),exact:true});return}
-  if(!h.started)return; // short press: the whole recording just plays out
-  const tT=Math.max(ctx.currentTime+.01,h.next-HOP),tail=ctx.createBufferSource(),tg=ctx.createGain();
-  tail.buffer=h.b;tail.playbackRate.value=h.r;tg.gain.setValueAtTime(0,tT);tg.gain.linearRampToValueAtTime(1,tT+G/2);
-  tail.connect(tg);tg.connect(h.out);tail.start(tT,h.Z);live.push(tail);tail.onended=()=>{live=live.filter(x=>x!==tail)};
+  if(!h.started)return; // short press: the whole recording plays out naturally
+  const t=Math.max(ctx.currentTime+.01,h.started+XF),tail=ctx.createBufferSource(),tg=ctx.createGain();
+  tail.buffer=h.b;tail.playbackRate.value=h.r;tg.gain.setValueAtTime(0,t);tg.gain.linearRampToValueAtTime(1,t+XF);
+  tail.connect(tg);tg.connect(h.out);tail.start(t,h.S.Z);track(tail);
+  h.sg.gain.setValueAtTime(1,t);h.sg.gain.linearRampToValueAtTime(0,t+XF);h.sus.stop(t+XF+.02);
 }
 $('keys').addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(!k)return;e.preventDefault();try{k.setPointerCapture(e.pointerId)}catch(_){}holdStart(+k.dataset.i)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('keys').addEventListener(ev,e=>{const k=e.target.closest('.key');if(k)holdEnd(+k.dataset.i)}));
@@ -755,7 +777,7 @@ let cur='board';
 function show(v){cur=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);
   if(v!=='detect'&&stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('camOff').hidden=false}
   if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='piano')audio().then(()=>sustainFor($('pianoSound').value))}));
 const h=location.hash.slice(1);if(['piano','studio','meter','detect','prank'].includes(h))show(h);
 }
 </script>
