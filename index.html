@@ -388,24 +388,47 @@ const fillSel=sel=>{sel.innerHTML=BASE.map(k=>`<option value="${k}">${NAMES[k].e
 fillSel($('pianoSound'));$('pianoSound').value='onion1';
 $('keys').innerHTML=NOTES.map(([n,s,c,kb],i)=>`<button class="key" data-i="${i}" data-s="${s}" style="--kc:${c}"><span class="hold">HOLD</span>${n}<small>${kb}</small></button>`).join('');
 const KEYS=$$('.key'),holds=new Map();
-// Hold = loop the middle of the fart until the finger lifts, then let the tail play out.
+// Hold = granular stretch: the real attack plays, then overlapping slices from the middle of the fart
+// (random spots, tiny pitch wobble, smooth crossfades) sustain it, then the real ending plays on release.
+const G=0.12,HOP=0.06;
+function grain(h,t){
+  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=h.b;s.playbackRate.value=h.r*(1+(Math.random()-.5)*.03);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+G/2);g.gain.linearRampToValueAtTime(0,t+G);s.connect(g);g.connect(h.out);
+  const span=Math.max(0,(h.Z-h.A)-G*h.r);s.start(t,h.A+Math.random()*span,G*h.r+.02);
+  live.push(s);s.onended=()=>{live=live.filter(x=>x!==s);g.disconnect()};
+}
+function tickHold(h){
+  if(h.released)return;const now=ctx.currentTime;
+  if(now<h.sustainAt-.12)return;
+  if(!h.started){h.started=1;h.next=h.sustainAt-G/2;h.g1.gain.setValueAtTime(1,h.sustainAt-G/2);h.g1.gain.linearRampToValueAtTime(0,h.sustainAt+G/2)}
+  while(h.next<now+.12){grain(h,h.next);h.next+=HOP}
+}
 function holdStart(i,from){
   const el=KEYS[i];if(holds.has(el))return;el.classList.add('on');const h={};holds.set(el,h);
   if(!from)along(i);
   audio().then(()=>{
-    if(ctx.state!=='running'){h.dead=1;return}
+    if(h.released&&!h.up)return;
+    if(ctx.state!=='running'){h.dead=1;if(h.up)holdEnd(i);return}
     const k=$('pianoSound').value,b=bufs[k];if(!b)return;
-    const src=ctx.createBufferSource();src.buffer=b;src.playbackRate.value=Math.pow(2,NOTES[i][1]/12);
-    src.loop=true;src.loopStart=b.duration*.25;src.loopEnd=b.duration*.7;src.connect(master);src.start();live.push(src);h.src=src;
-    src.onended=()=>{live=live.filter(x=>x!==src)};
-    count++;$('cnt').textContent=count;store.set('tootCount',count);if(song.rec&&!from)logNote(k,Math.pow(2,NOTES[i][1]/12));
-    h.cap=setTimeout(()=>holdEnd(i),8000);if(h.up)holdEnd(i);
+    const r=Math.pow(2,NOTES[i][1]/12),t0=ctx.currentTime+.005;
+    h.b=b;h.r=r;h.A=b.duration*.3;h.Z=b.duration*.68;h.sustainAt=t0+h.A/r;
+    h.out=ctx.createGain();h.out.connect(master);h.g1=ctx.createGain();h.g1.connect(h.out);
+    const full=ctx.createBufferSource();full.buffer=b;full.playbackRate.value=r;full.connect(h.g1);full.start(t0);live.push(full);
+    full.onended=()=>{live=live.filter(x=>x!==full)};h.full=full;
+    h.timer=setInterval(()=>tickHold(h),25);h.cap=setTimeout(()=>holdEnd(i),8000);
+    count++;$('cnt').textContent=count;store.set('tootCount',count);if(song.rec&&!from)logNote(k,r);
+    if(h.up)holdEnd(i);
   });
 }
 function holdEnd(i){
-  const el=KEYS[i],h=holds.get(el);if(!h)return;h.up=1;if(!h.src&&!h.dead)return;
-  holds.delete(el);el.classList.remove('on');clearTimeout(h.cap);
-  if(h.src)h.src.loop=false;else play($('pianoSound').value,{rate:Math.pow(2,NOTES[i][1]/12),exact:true});
+  const el=KEYS[i],h=holds.get(el);if(!h)return;h.up=1;
+  if(!h.b&&!h.dead)return;
+  holds.delete(el);el.classList.remove('on');h.released=1;clearInterval(h.timer);clearTimeout(h.cap);
+  if(h.dead){play($('pianoSound').value,{rate:Math.pow(2,NOTES[i][1]/12),exact:true});return}
+  if(!h.started)return; // short press: the whole recording just plays out
+  const tT=Math.max(ctx.currentTime+.01,h.next-HOP),tail=ctx.createBufferSource(),tg=ctx.createGain();
+  tail.buffer=h.b;tail.playbackRate.value=h.r;tg.gain.setValueAtTime(0,tT);tg.gain.linearRampToValueAtTime(1,tT+G/2);
+  tail.connect(tg);tg.connect(h.out);tail.start(tT,h.Z);live.push(tail);tail.onended=()=>{live=live.filter(x=>x!==tail)};
 }
 $('keys').addEventListener('pointerdown',e=>{const k=e.target.closest('.key');if(!k)return;e.preventDefault();try{k.setPointerCapture(e.pointerId)}catch(_){}holdStart(+k.dataset.i)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('keys').addEventListener(ev,e=>{const k=e.target.closest('.key');if(k)holdEnd(+k.dataset.i)}));
