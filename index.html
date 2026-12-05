@@ -11,7 +11,7 @@
    PICTURE: the active mode fills the screen; tab bar along the bottom like a game console.
    COLOUR: sunny yellow ground, plum ink, bubblegum accent; stink green for the camera modes.
    TYPE: Fredoka, chunky and round. LAYOUT: title bar, mode view, fixed tab bar. */
-:root{color-scheme:light;--bg:#ffd84d;--ink:#3d1a5c;--card:#fff;--acc:#ff4f9a;--sh:#c99a00;--stink:#7ed957}
+:root{color-scheme:light;--bg:#ffd84d;--ink:#3d1a5c;--card:#fff;--acc:#d6246f;--sh:#c99a00;--stink:#7ed957}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1240;--ink:#fff3c4;--card:#3b1d58;--sh:#12051f}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#2a1240;--ink:#fff3c4;--card:#3b1d58;--sh:#12051f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -42,6 +42,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 @media(max-width:400px){.top{flex-wrap:nowrap}h1{font-size:clamp(22px,7vw,28px)}.count{padding:6px 12px}}
 .count{background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;box-shadow:0 4px 0 var(--sh);white-space:nowrap}
 .count b{color:var(--acc);font-size:1.2em}
+.msg:empty{display:none}
 .msg{min-height:1.4em;font-weight:700;font-size:18px;text-align:center;padding:4px 14px}
 .combo{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font:700 clamp(40px,10vw,80px)/1 Fredoka,sans-serif;color:var(--acc);-webkit-text-stroke:3px #fff;pointer-events:none;z-index:50;animation:pop .6s ease-out forwards}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}30%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
@@ -54,7 +55,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
   <h1>The Toot Board</h1>
   <div class="count">Toots: <b id="cnt">0</b></div>
 </header>
-<div class="msg" id="msg" aria-live="polite">Tap any button!</div>
+<div class="msg" id="msg" aria-live="polite">Tap Any Button!</div>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(100px,13dvh,190px);gap:clamp(10px,1.6vw,18px)}
@@ -121,7 +122,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 .key.next{animation:glow .8s ease-in-out infinite;outline:6px solid #fff;outline-offset:-6px}
 @keyframes glow{50%{filter:brightness(1.25);transform:translateY(-6px)}}
 .key .hold{font-size:12px;background:#fff;color:#3d1a5c;border-radius:8px;padding:1px 6px;visibility:hidden}.key.next.long .hold{visibility:visible}
-.lyr{margin-top:14px;font-size:20px;line-height:1.7;min-height:1.7em}.lyr span{padding:2px 4px;border-radius:8px;opacity:.55}.lyr span.done{opacity:1}.lyr span.now{opacity:1;background:var(--acc);color:#fff;font-weight:700}
+.lyr{margin-top:14px;font-size:20px;line-height:1.7;min-height:1.7em}.lyr span{padding:2px 4px;border-radius:8px;opacity:.78}.lyr span.done{opacity:1}.lyr span.now{opacity:1;background:var(--acc);color:#fff;font-weight:700}
 .lyr .hint{display:block;font-size:16px;opacity:.8}
 @media(max-width:700px){#songs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -4px;padding:2px 4px}#songs button{flex:none}#v-piano .card{padding:14px}#v-piano h2{font-size:20px;margin-bottom:6px}#v-piano .row .big{min-height:48px;font-size:16px;padding:0 14px;flex:1}.lyr{font-size:18px;margin-top:8px}}
 @media(max-width:700px){.keys{gap:5px;height:clamp(150px,calc(100dvh - 590px),300px)}.key{font-size:15px;border-radius:12px 12px 18px 18px;padding-bottom:10px}.key small{display:none}#pianoHelp{display:none}#v-piano .row .big{white-space:nowrap}}
@@ -183,11 +184,11 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 <style>
 .tapcard{padding:12px 14px}
 .tapcard h2{margin-bottom:8px}
-#tapSnd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:2px}
-#tapSnd button{flex:none}
+#tapSnd{flex-wrap:wrap;margin:0;padding:2px}
+#tapSnd button{flex:1 1 0;min-width:0;white-space:normal;line-height:1.1;padding:4px 6px;font-size:16px}
 .tapz{position:relative;overflow:hidden;margin-top:14px;border-radius:24px;border:4px dashed var(--sh);background:radial-gradient(circle at 25% 25%,#fff8,transparent 55%),radial-gradient(circle at 75% 75%,#ff4f9a22,transparent 55%),var(--card);touch-action:none;cursor:pointer;display:grid;place-items:center;min-height:200px;-webkit-user-select:none;user-select:none}
-.taph{font:700 clamp(24px,5vw,44px) Fredoka,sans-serif;opacity:.45;pointer-events:none;text-align:center;padding:0 12px}
-.taph small{display:block;font-size:.45em;margin-top:6px}
+.taph{font:700 clamp(24px,5vw,44px) Fredoka,sans-serif;opacity:.7;pointer-events:none;text-align:center;padding:0 12px}
+.taph small{display:block;font-size:max(14px,.42em);margin-top:6px}
 .rip{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:8px solid var(--c);background:color-mix(in srgb,var(--c) 28%,transparent);animation:rip .75s ease-out forwards;pointer-events:none}
 @keyframes rip{from{transform:scale(.15);opacity:1}to{transform:scale(2.4);opacity:0}}
 .pop{position:absolute;font-size:60px;line-height:1;transform:translate(-50%,-50%);animation:tpop .9s ease-out forwards;pointer-events:none}
@@ -200,13 +201,14 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
     <h2>👆 Tap Pad</h2>
     <div class="chips" id="tapSnd" role="group" aria-label="Tap pad sound"></div>
   </div>
-  <div class="tapz" id="tapz"><div class="taph">Tap Anywhere!<small id="tapHint">Use lots of fingers. Higher up = higher toot.</small></div></div>
+  <div class="tapz" id="tapz" tabindex="0" role="button" aria-label="Tap pad: tap anywhere, or press Space or Enter, to play the chosen sound"><div class="taph">Tap Anywhere!<small id="tapHint">Use lots of fingers. Higher up = higher toot.</small></div></div>
 </section>
 
 <style>
 .cam{position:relative;border-radius:24px;overflow:hidden;background:#111;box-shadow:0 7px 0 var(--sh);aspect-ratio:3/4;max-height:64dvh;margin:auto;width:min(100%,calc(64dvh * .75))}
 #v-detect{display:grid;gap:4px}
 @media(min-width:900px) and (orientation:landscape){#v-detect{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:24px}#v-detect .cam{max-height:calc(100dvh - 210px);width:calc((100dvh - 210px)*.75);grid-row:span 3}#v-detect .dctl,#v-detect .chips{justify-content:flex-start;margin-top:0}#v-detect #detNote{text-align:left!important}}
+@media(max-width:600px){.cam{max-height:50dvh;width:min(100%,calc(50dvh * .75))}}
 @media(orientation:landscape) and (max-height:500px){.cam{max-height:calc(100dvh - 170px);width:calc((100dvh - 170px)*.75)}}
 .cam video,.cam canvas{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cam video.mir{transform:scaleX(-1)}
@@ -218,7 +220,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 <section class="view wrap" id="v-detect" hidden>
   <div class="cam" id="cam">
     <video id="vid" playsinline muted></video>
-    <canvas id="ov"></canvas>
+    <canvas id="ov" role="img" aria-label="Camera picture with stink effects"></canvas>
     <canvas id="gd"></canvas>
     <div class="camoff" id="camOff"><div><div style="font-size:60px">🔍💨</div><p>Point the camera at a suspect.</p><button class="big" id="camStart" style="background:var(--stink);color:#1b3a10">📷 Turn on camera</button><p class="note" id="camNote" style="color:#fff"></p><button class="big" id="photoBtn" hidden style="background:var(--stink);color:#1b3a10">📸 Take a photo</button></div></div>
     <input type="file" id="photoIn" accept="image/*" capture="user" hidden>
@@ -394,7 +396,7 @@ const fillSel=sel=>{sel.innerHTML=BASE.map(k=>`<option value="${k}">${NAMES[k].e
 const PITCH={onion3:40.88,onion7:42.25,onion1:57.05,onion6:52.01};
 $('pianoSound').innerHTML='<option value="real">Real Fart Keys (Tuned)</option>';
 $('pianoSound').value='real';
-{let wi=0;$('keys').innerHTML=NOTES.map(([n,s,c,kb,blk])=>{if(blk)return `<button class="key blk" data-i="${s}" style="left:calc(${wi*12.5}% - 3.4%)"><span class="hold">HOLD</span><small>${kb}</small></button>`;wi++;return `<button class="key" data-i="${s}" style="--kc:${c};grid-column:${wi}"><span class="hold">HOLD</span>${n}<small>${kb}</small></button>`}).join('')}
+{let wi=0;$('keys').innerHTML=NOTES.map(([n,s,c,kb,blk])=>{if(blk)return `<button class="key blk" data-i="${s}" aria-label="${n.replace('♯',' sharp')}" style="left:calc(${wi*12.5}% - 3.4%)"><span class="hold">HOLD</span><small>${kb}</small></button>`;wi++;return `<button class="key" data-i="${s}" style="--kc:${c};grid-column:${wi}"><span class="hold">HOLD</span>${n}<small>${kb}</small></button>`}).join('')}
 const KEYS=[];$$('.key').forEach(k=>KEYS[+k.dataset.i]=k);const holds=new Map();
 // Which sound and speed a key plays. Whoopee: modelled reed, exact pitch (Do = C3). Real: the two steady recordings,
 // alternated and pitch-corrected so Do = F2. Single sounds: tuned if they have a steady pitch (Do near its own note).
@@ -669,6 +671,7 @@ tapz.addEventListener('pointerdown',e=>{e.preventDefault();try{tapz.setPointerCa
   if(h.pending){audio().then(()=>{if(tapS==='whoopee'){tapHit(h.pending);const q=tapHeld.get(h.pending.pointerId);if(q){q.v.release(ctx.currentTime+.25);q.g.remove();tapHeld.delete(h.pending.pointerId)}}else tapHit(h.pending)});return}
   h.v.release(ctx.currentTime+.005);h.g.remove()}));
 tapz.addEventListener('contextmenu',e=>e.preventDefault());
+tapz.addEventListener('keydown',e=>{if(e.key!==' '&&e.key!=='Enter'||e.repeat)return;e.preventDefault();audio().then(()=>{const r=tapz.getBoundingClientRect();tapHit({clientX:r.left+r.width*(.2+Math.random()*.6),clientY:r.top+r.height*(.2+Math.random()*.6),pointerId:-1})})});
 function fitTap(){if(cur!=='tap')return;const top=tapz.getBoundingClientRect().top,tab=document.querySelector('.tabs').offsetHeight;tapz.style.height=Math.max(200,innerHeight-top-tab-18)+'px'}
 addEventListener('resize',()=>requestAnimationFrame(fitTap));
 
@@ -837,7 +840,7 @@ function cloudShake(){shake();const c=document.createElement('div');c.className=
 
 /* ---------- tabs ---------- */
 let cur='board';
-function show(v){cur=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);
+function show(v){cur=v;msg.textContent=({board:'Tap Any Button!',piano:'Tap a Key, or Hold It for a Long Note'})[v]||'';$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);
   if(v!=='detect'&&stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('camOff').hidden=false}
   if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='piano'){requestAnimationFrame(fitKeys);audio().then(prebuild)}if(b.dataset.v==='tap')requestAnimationFrame(fitTap)}));
