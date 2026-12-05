@@ -183,30 +183,26 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
 </section>
 
 <style>
-.meter{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:center}
-.dial{width:100%;max-width:520px;margin:auto;display:block}
-.score{font:700 clamp(48px,12vw,96px)/1 Fredoka,sans-serif;color:var(--acc);text-align:center}
-.verdict{font-size:24px;font-weight:700;text-align:center}
-.stats{display:flex;justify-content:center;gap:24px;font-size:18px;margin-top:8px}
+.tapcard{padding:12px 14px}
+.tapcard h2{margin-bottom:8px}
+#tapSnd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0;padding:2px}
+#tapSnd button{flex:none}
+.tapz{position:relative;overflow:hidden;margin-top:14px;border-radius:24px;border:4px dashed var(--sh);background:radial-gradient(circle at 25% 25%,#fff8,transparent 55%),radial-gradient(circle at 75% 75%,#ff4f9a22,transparent 55%),var(--card);touch-action:none;cursor:pointer;display:grid;place-items:center;min-height:200px;-webkit-user-select:none;user-select:none}
+.taph{font:700 clamp(24px,5vw,44px) Fredoka,sans-serif;opacity:.45;pointer-events:none;text-align:center;padding:0 12px}
+.taph small{display:block;font-size:.45em;margin-top:6px}
+.rip{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:8px solid var(--c);background:color-mix(in srgb,var(--c) 28%,transparent);animation:rip .75s ease-out forwards;pointer-events:none}
+@keyframes rip{from{transform:scale(.15);opacity:1}to{transform:scale(2.4);opacity:0}}
+.pop{position:absolute;font-size:60px;line-height:1;transform:translate(-50%,-50%);animation:tpop .9s ease-out forwards;pointer-events:none}
+@keyframes tpop{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(-50%,-170%) scale(1.5)}}
+.held{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(circle,#ff4f9a88,transparent 70%);pointer-events:none;animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.25)}}
 </style>
-<section class="view wrap" id="v-meter" hidden>
-  <div class="card meter">
-    <svg class="dial" viewBox="0 0 300 175" aria-label="Loudness dial">
-      <defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#7ed957"/><stop offset=".5" stop-color="#ffd84d"/><stop offset="1" stop-color="#e53935"/></linearGradient></defs>
-      <path d="M30 155 A120 120 0 0 1 270 155" fill="none" stroke="url(#dg)" stroke-width="28" stroke-linecap="round"/>
-      <text x="22" y="174" font-size="14" fill="currentColor">🐭</text><text x="262" y="174" font-size="14" fill="currentColor">🌋</text>
-      <g id="needle" style="transform-origin:150px 155px;transform:rotate(-90deg);transition:transform .08s"><line x1="150" y1="155" x2="150" y2="50" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></g>
-      <circle cx="150" cy="155" r="12" fill="currentColor"/>
-    </svg>
-    <div>
-      <h2 style="text-align:center">📢 Fart-o-Meter</h2>
-      <div class="score" id="mScore">–</div>
-      <div class="verdict" id="mVerdict">Make your best fart noise into the mic</div>
-      <div class="stats"><span>Loud: <b id="mLoud">–</b></span><span>Long: <b id="mLong">–</b></span></div>
-      <div class="row" style="justify-content:center;margin-top:16px"><button class="big" id="mGo">🎤 Start (5 s)</button></div>
-      <p class="note" style="text-align:center" id="mNote"></p>
-    </div>
+<section class="view wrap" id="v-tap" hidden>
+  <div class="card tapcard">
+    <h2>👆 Tap Pad</h2>
+    <div class="chips" id="tapSnd" role="group" aria-label="Tap pad sound"></div>
   </div>
+  <div class="tapz" id="tapz"><div class="taph">Tap Anywhere!<small id="tapHint">Use lots of fingers. Higher up = higher toot.</small></div></div>
 </section>
 
 <style>
@@ -301,7 +297,7 @@ h1{margin:0;font:700 clamp(28px,5vw,44px)/1.05 Fredoka,sans-serif;flex:1 1 auto}
   <button data-v="board" aria-current="true"><span>💨</span>Board</button>
   <button data-v="piano"><span>🎹</span>Piano</button>
   <button data-v="studio"><span>🎼</span>Studio</button>
-  <button data-v="meter"><span>📢</span>Meter</button>
+  <button data-v="tap"><span>👆</span>Tap Pad</button>
   <button data-v="detect"><span>🔍</span>Detector</button>
   <button data-v="prank"><span>🤫</span>Prank</button>
 </nav>
@@ -382,13 +378,13 @@ function judge(dur){
   document.body.appendChild(judgeEl);const me=judgeEl;setTimeout(()=>me.remove(),2600);
 }
 $('judgeBtn').addEventListener('click',e=>{judges=!judges;e.currentTarget.setAttribute('aria-pressed',judges);e.currentTarget.textContent='🏆 Judges: '+(judges?'on':'off')});
-let downAt=0;
+let downAt=-1e9;
 function boardHit(b){comboHit();
   play(b.dataset.k,{el:b,done:null}).then(s=>{if(s)s.onended=((f)=>()=>{f();judge(s.dur)})(s.onended)});
 }
 // Once sound is unlocked, start on touch-down (no wait for the finger to lift); the very first tap uses click.
 $('grid').addEventListener('pointerdown',e=>{const b=e.target.closest('.t');if(!b||!ctx||ctx.state!=='running')return;downAt=performance.now();boardHit(b)});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;if(performance.now()-downAt<1500){downAt=0;return}boardHit(b)});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;if(performance.now()-downAt<1500){downAt=-1e9;return}boardHit(b)});
 $('rnd').addEventListener('click',()=>{const all=[...BASE,...EXTRA],k=all[Math.floor(Math.random()*all.length)],b=document.querySelector(`#grid .t[data-k="${k}"]`);play(k,{el:b});say(NAMES[k]?NAMES[k].e+' '+NAMES[k].l+'!':'🤫 Secret toot!')});
 $$('.seg button').forEach(b=>b.addEventListener('click',()=>{rate=+b.dataset.r;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 
@@ -652,42 +648,31 @@ $('myRec').addEventListener('click',async()=>{
   }catch(e){recByClip()}
 });
 
-/* ---------- fart-o-meter ---------- */
-const VERD=[[2,'🐭 Mouse squeak'],[4,'🎈 Polite toot'],[6,'🎺 Solid effort'],[8,'⛈️ Thunder rumble'],[9.5,'🌋 Volcanic!'],[11,'🚀 WORLD RECORD']];
-function meterResult(peak,above){
-  const loud=Math.min(10,peak*40),long=Math.min(10,above/300),sc=Math.round((loud*.6+long*.4)*10)/10;
-  $('mLoud').textContent=loud.toFixed(1);$('mLong').textContent=(above/1000).toFixed(1)+' s';$('mScore').textContent=sc.toFixed(1);
-  $('mVerdict').textContent=VERD.find(v=>sc<v[0])[1];$('needle').style.transform=`rotate(${-90+sc*18}deg)`;if(sc>=8)shake();
+/* ---------- tap pad (like the talker's): pick a sound, tap anywhere, many fingers at once ---------- */
+const TAPS=[['mix','🎲','Mix','#ff4f9a'],['whoopee','🎺','Whoopee','#ff9a3c'],...BASE.map(k=>[k,NAMES[k].e,NAMES[k].l,getComputedStyle(document.querySelector(`#grid .t[data-k="${k}"]`)).getPropertyValue('--c')||'#7ed957'])];
+let tapS='mix';
+$('tapSnd').innerHTML=TAPS.map(([k,e,l])=>`<button data-k="${k}" aria-pressed="${k===tapS}">${e} ${esc(l)}</button>`).join('');
+$('tapSnd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tapS=b.dataset.k;$$('#tapSnd button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('tapHint').textContent=tapS==='whoopee'?'Hold for a long note. Higher up = higher note.':'Use lots of fingers. Higher up = higher toot.'});
+const tapz=$('tapz'),tapHeld=new Map(),PENTA=[0,2,4,7,9,12,14,16,19,21,24];
+function tapFx(x,y,emoji,c){const r=document.createElement('div');r.className='rip';r.style.left=x+'px';r.style.top=y+'px';r.style.setProperty('--c',c);
+  const p=document.createElement('div');p.className='pop';p.textContent=emoji;p.style.left=x+'px';p.style.top=y+'px';tapz.append(r,p);setTimeout(()=>{r.remove();p.remove()},950)}
+function tapHit(e){
+  const R0=tapz.getBoundingClientRect(),x=e.clientX-R0.left,y=e.clientY-R0.top,up=1-Math.max(0,Math.min(1,y/R0.height));
+  if(tapS==='whoopee'){const f=130.81*Math.pow(2,PENTA[Math.min(PENTA.length-1,Math.floor(up*PENTA.length))]/12);
+    tapFx(x,y,'🎺','#ff9a3c');const v=whoopeeStart(f,ctx.currentTime+.003),g=document.createElement('div');g.className='held';g.style.left=x+'px';g.style.top=y+'px';tapz.append(g);
+    tapHeld.set(e.pointerId,{v,g});count++;$('cnt').textContent=count;store.set('tootCount',count);return}
+  const t=tapS==='mix'?TAPS[2+Math.floor(Math.random()*(TAPS.length-2))]:TAPS.find(q=>q[0]===tapS);
+  tapFx(x,y,t[1],t[3]);play(t[0],{rate:rate*Math.pow(2,(up-.5)*.9),exact:true});
 }
-function meterClip(){
-  $('mNote').textContent='Your camera opens in video mode. Record your best fart noise, then tap Use Video.';
-  clipPicker(b=>{
-    if(!b){$('mNote').textContent='No sound found in that clip. Try again.';return}
-    const a=analyze(b),src=ctx.createBufferSource();src.buffer=b;src.connect(master);src.start();live.push(src);$('mNote').textContent='Judging…';
-    const t0=performance.now(),tick=()=>{const k=Math.floor((performance.now()-t0)/50);if(k<a.env.length){$('needle').style.transform=`rotate(${-90+Math.min(180,a.env[k]*600)}deg)`;requestAnimationFrame(tick)}else{$('mNote').textContent='';meterResult(a.peak,a.above)}};tick();
-  });
-}
-if(inFrame)$('mGo').textContent='🎤 Record a Fart';
-$('mGo').addEventListener('click',async()=>{
-  const go=$('mGo');if(go.disabled)return;
-  if(inFrame){meterClip();return}
-  try{
-    await audio();
-    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    const srcN=ctx.createMediaStreamSource(st),an=ctx.createAnalyser();an.fftSize=1024;srcN.connect(an);
-    const buf=new Float32Array(an.fftSize);let peak=0,above=0,t0=performance.now(),last=t0;go.disabled=true;$('mNote').textContent='';
-    const tick=()=>{
-      an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length);
-      const now=performance.now();if(rms>.04)above+=now-last;last=now;peak=Math.max(peak,rms);
-      $('needle').style.transform=`rotate(${-90+Math.min(180,rms*600)}deg)`;
-      const left=5-(now-t0)/1000;go.textContent='🎤 Listening… '+Math.max(0,Math.ceil(left));
-      if(left>0)requestAnimationFrame(tick);else{
-        st.getTracks().forEach(t=>t.stop());srcN.disconnect();playbackSession();go.disabled=false;go.textContent='🎤 Try again';
-        meterResult(peak,above);
-      }
-    };tick();
-  }catch(e){go.disabled=false;meterClip()}
-});
+tapz.addEventListener('pointerdown',e=>{e.preventDefault();try{tapz.setPointerCapture(e.pointerId)}catch(_){}
+  if(ctx&&ctx.state==='running')tapHit(e);else{audio();tapHeld.set(e.pointerId,{pending:e})}});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>tapz.addEventListener(ev,e=>{const h=tapHeld.get(e.pointerId);if(!h)return;tapHeld.delete(e.pointerId);
+  if(h.pending){audio().then(()=>{if(tapS==='whoopee'){tapHit(h.pending);const q=tapHeld.get(h.pending.pointerId);if(q){q.v.release(ctx.currentTime+.25);q.g.remove();tapHeld.delete(h.pending.pointerId)}}else tapHit(h.pending)});return}
+  h.v.release(ctx.currentTime+.005);h.g.remove()}));
+tapz.addEventListener('contextmenu',e=>e.preventDefault());
+function fitTap(){if(cur!=='tap')return;const top=tapz.getBoundingClientRect().top,tab=document.querySelector('.tabs').offsetHeight;tapz.style.height=Math.max(200,innerHeight-top-tab-18)+'px'}
+addEventListener('resize',()=>requestAnimationFrame(fitTap));
 
 /* ---------- detector ---------- */
 const vid=$('vid'),ov=$('ov'),g=ov.getContext('2d'),gd=$('gd'),gg=gd.getContext('2d');let cStyle='green';
@@ -857,8 +842,8 @@ let cur='board';
 function show(v){cur=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0);
   if(v!=='detect'&&stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('camOff').hidden=false}
   if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='piano'){requestAnimationFrame(fitKeys);audio().then(prebuild)}}));
-const h=location.hash.slice(1);if(['piano','studio','meter','detect','prank'].includes(h)){show(h);requestAnimationFrame(fitKeys)}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(b.dataset.v==='piano'){requestAnimationFrame(fitKeys);audio().then(prebuild)}if(b.dataset.v==='tap')requestAnimationFrame(fitTap)}));
+const h=location.hash.slice(1);if(['piano','studio','tap','detect','prank'].includes(h)){show(h);requestAnimationFrame(fitKeys);requestAnimationFrame(fitTap)}
 }
 </script>
 </body>
